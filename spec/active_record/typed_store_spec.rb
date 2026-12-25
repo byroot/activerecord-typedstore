@@ -717,6 +717,13 @@ shared_examples 'a store' do |retain_type = true, settings_type = :text|
       expect(model.reload.prefixed_settings_language).to be == 'en'
     end
 
+    it 'can be restored' do
+      model.update(prefixed_settings_language: 'en')
+      model.prefixed_settings_language = 'fr'
+      model.restore_prefixed_settings_language!
+      expect(model.prefixed_settings_language).to be == 'en'
+    end
+
   end
 
   describe 'with custom prefix' do
@@ -753,6 +760,13 @@ shared_examples 'a store' do |retain_type = true, settings_type = :text|
     it 'can be updated' do
       model.update(language_suffixed_settings: 'en')
       expect(model.reload.language_suffixed_settings).to be == 'en'
+    end
+
+    it 'can be restored' do
+      model.update(language_suffixed_settings: 'en')
+      model.language_suffixed_settings = 'fr'
+      model.restore_language_suffixed_settings!
+      expect(model.language_suffixed_settings).to be == 'en'
     end
 
   end
