@@ -50,7 +50,7 @@ module ActiveRecord::TypedStore
         end
 
         define_method("restore_#{accessor_key}!") do
-          send("#{accessor_key}=", send("#{accessor_name}_was"))
+          send("#{accessor_key}=", send("#{accessor_key}_was"))
         end
       end
     end
