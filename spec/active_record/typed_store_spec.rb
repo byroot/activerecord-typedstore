@@ -9,12 +9,14 @@ shared_examples 'any model' do
     it 'do not definitely undefine attributes' do
       expect(model.age).to be_present
       expect(model.age_changed?).to be_falsey
+      expect(model.age?).to be true
 
       described_class.reset_column_information
 
       model = described_class.new
       expect(model.age).to be_present
       expect(model.age_changed?).to be_falsey
+      expect(model.age?).to be true
     end
 
   end

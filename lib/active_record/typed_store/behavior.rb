@@ -6,7 +6,7 @@ module ActiveRecord::TypedStore
 
     module ClassMethods
       def define_attribute_methods
-        super
+        @typed_store_attribute_methods_generated = false if super
         define_typed_store_attribute_methods
       end
 
